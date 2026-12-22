@@ -1,24 +1,22 @@
-# Training Transformers for Maximum Efficiency
+# 5-Senses-Training
 
-One command, three independent modules.
+A small Python toolkit for training-data preparation and transformer configuration. The existing `mte` commands remain available:
 
-    pip install .
-    mte fetch --dry-run              # openly licensed text (Simple English Wikipedia)
-    mte index --dry-run              # bibliographic metadata index
-    mte combos --vram 12             # rank model settings for a 12 GB GPU
+- `mte fetch` — fetch openly licensed dataset files and write manifests.
+- `mte index` — process bibliographic metadata only; it does not download book text.
+- `mte combos` — rank transformer settings for a target GPU memory budget.
 
-| Command | Folder | Output |
-| --- | --- | --- |
-| `mte fetch` | `modules/hf-fetch` | Parquet files, schema reports, manifest |
-| `mte index` | `modules/training-transformers` | Filtered metadata; `--min-year`, `--max-year` |
-| `mte combos` | `modules/combos` | Ranked settings, optional CSV |
+## Classical five-senses historical collection
 
-## Data terms
+The separate `classical_senses` package organizes historical book transcriptions around **sight, hearing, smell, taste, and touch**. It supports multi-label evidence, chapter segmentation, OCR quality heuristics, SQLite full-text indexing, provenance metadata, and rights-aware export filtering. See [the collection guide](docs/classical-five-senses.md).
 
-`mte index` handles catalog metadata only: no books, papers or covers, and it is not
-training text. The dataset is MITNC-1.0, which excludes Anthropic and other parties it
-defines. Read it, then pass `--accept-license mitnc-1.0`.
+This historical collection is not the `ljrseals-dev/5-Senses` software framework and is not the Talkie-PD project. Neither repository is imported or merged here.
 
-The code is MIT. Each dataset keeps its own terms.
+## Install and test
 
-Related: https://github.com/ljrseals-dev/5-Senses
+```sh
+pip install -e '.[test]'
+pytest
+```
+
+No historical books are bundled by this repository change. Add only sourced materials with documented edition and rights evidence. Unknown rights remain excluded from approved redistribution exports.
