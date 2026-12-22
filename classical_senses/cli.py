@@ -22,10 +22,13 @@ def main(argv: list[str] | None = None) -> int:
     ingest.add_argument("--source-uri")
     ingest.add_argument("--rights-status", default="UNVERIFIED")
     ingest.add_argument("--output", type=Path, required=True)
-    index = sub.add_parser("search", help="search an existing SQLite corpus index")
-    index.add_argument("database", type=Path)
-    index.add_argument("query")
-    index.add_argument("--sense", choices=("sight","hearing","smell","taste","touch"))
+    index = sub.add_parser("index", help="add an ingest JSON record to a SQLite/FTS5 index")
+    index.add_argument("ingest_json", type=Path)
+    index.add_argument("--database", type=Path, required=True)
+    query = sub.add_parser("search", help="search an existing SQLite corpus index")
+    query.add_argument("database", type=Path)
+    query.add_argument("query")
+    query.add_argument("--sense", choices=("sight","hearing","smell","taste","touch"))
     args = parser.parse_args(argv)
     if args.command == "ingest":
         book = BookRecord(args.book_id,args.title,args.author,args.year,args.edition,args.language,
@@ -36,8 +39,25 @@ def main(argv: list[str] | None = None) -> int:
             result["classifications"].extend(c.to_dict() for c in classify_text(
                 chapter["text"], args.book_id, chapter["chapter_id"]))
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(f"Wrote {args.output}; chapters={len(result['chapters'])}; classifications={len(result['classifications'])}")
+        return 0
+    if args.command == "index":
+        payload = json.loads(args.ingest_json.read_text(encoding="utf-8"))
+        db = connect(args.database)
+        try:
+            add_book(db, payload["book"])
+            labels = {}
+            for item in payload.get("classifications", []):
+                labels.setdefault(item["passage_id"], []).append(item)
+            for chapter in payload["chapters"]:
+                add_passage(db, {"passage_id":chapter["chapter_id"],"book_id":payload["book"]["book_id"],
+                    "chapter_id":chapter["chapter_id"],"heading":chapter.get("heading"),"text":chapter["text"]},
+                    labels.get(chapter["chapter_id"], []))
+            db.commit()
+        finally:
+            db.close()
+        print(f"Indexed {len(payload['chapters'])} passages from {payload['book']['book_id']}")
         return 0
     db = connect(args.database)
     try:
