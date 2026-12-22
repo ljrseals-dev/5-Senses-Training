@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "training-transformers-max-efficiency"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["huggingface_hub>=0.23", "pyarrow>=14"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+mte = "mte.cli:main"
+
+[tool.setuptools]
+packages = ["mte", "mte_fetch", "mte_combos", "training_transformers"]
+
+[tool.setuptools.package-dir]
+mte = "mte"
+mte_fetch = "modules/hf-fetch"
+mte_combos = "modules/combos"
+training_transformers = "modules/training-transformers/training_transformers"
