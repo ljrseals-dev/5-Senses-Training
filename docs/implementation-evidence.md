@@ -6,7 +6,7 @@
 - Base branch: `main`
 - Base commit: `49920d6478cb444e85d371216e8e3e3f0d2fde2b`
 - Work branch: `apple-cider/five-senses-training-01`
-- Implementation head at this evidence capture: `11af74ea2933b716f80ded6fb22cb3b7b25588b5`
+- Tested implementation commit: `e192dd4b6ba86418d03b7c73fe1d2ef627f99858`
 - Branch updates were fast-forward only; no force-push or direct main commit.
 
 ## Discovery
@@ -18,13 +18,13 @@
 
 ## Implementation
 
-A new `classical_senses` package provides five-domain taxonomy, metadata records, deterministic lexical multi-label discovery, explicit chapter splitting, OCR heuristic reporting, SQLite/FTS5 index helpers, detailed rights provenance gates, duplicate discovery, and citation-required lesson assembly.
+A new `classical_senses` package provides five-domain taxonomy, metadata records, deterministic lexical multi-label discovery, explicit chapter splitting, OCR heuristic reporting, SQLite/FTS5 index helpers, detailed rights provenance gates, duplicate discovery, and citation-required lesson assembly. The classification fixture exercises all five senses and asserts that automated results remain review-required.
 
 ## Test evidence
 
-- GitHub Actions push run `51019517405` on head `11af74ea2933b716f80ded6fb22cb3b7b25588b5`: **SUCCESS**. Exact pytest output: `18 passed in 0.81s`.
-- GitHub Actions pull-request run `51019528460` for PR #1 on the same head: **SUCCESS**. Exact pytest output: `18 passed in 0.52s`.
-- Earlier run `51019095516`: **FAILURE**, 15 passed / 1 failed because the OCR test fixture had one replacement character but expected two. Corrected in `11af74ea2933b716f80ded6fb22cb3b7b25588b5`; subsequent push and PR runs passed.
+- GitHub Actions push run `51019789294` on commit `e192dd4b6ba86418d03b7c73fe1d2ef627f99858`: **SUCCESS**. Exact pytest output: `18 passed in 0.70s`.
+- GitHub Actions pull-request run `51019804267` on the same commit: **SUCCESS**. Exact pytest output: `18 passed in 1.39s`.
+- Earlier runs `51019095516`, `51019348560`, and `51019405905`: **FAILURE** due to the OCR test fixture asserting two replacement characters when it contained one. The fixture was corrected; both subsequent push and PR runs passed.
 - Local clone/test execution: NOT RUN; the container could not resolve github.com. GitHub Actions provided the executed test evidence.
 
 ## Execution limitations
