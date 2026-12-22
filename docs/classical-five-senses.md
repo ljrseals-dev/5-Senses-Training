@@ -4,39 +4,64 @@
 
 This layer organizes historical books and educational materials around the classical human senses: sight, hearing, smell, taste, and touch. It is independent of the separate `ljrseals-dev/5-Senses` software framework and of the Talkie-PD corpus project.
 
+## Metadata discovery and acquisition
+
+The `five-senses-corpus` CLI currently provides an Internet Archive metadata/search adapter. It searches the `texts` and `image` media types, deduplicates records, and retains identifiers, title, creator, date, publisher, volume, issue, language, collection, subjects, rights statement, license URL, and source URLs. Periodicals are discoverable through the `texts` index and their volume/issue/collection metadata is retained when supplied by the provider.
+
+Discovery is metadata-only:
+
+```sh
+five-senses-corpus discover --query 'historical botany' --media all --rows 50 --output corpus/discovery.json
+```
+
+Download selected discovery results into a local corpus directory:
+
+```sh
+five-senses-corpus download corpus/discovery.json --root corpus/downloads --max-items 25
+```
+
+The downloader preserves each item's provider metadata JSON, a per-item download manifest, source file names, file format/kind, source download URI, byte count, and SHA-256 digest. Supported files include PDF, DjVu, EPUB, TXT, XML/ALTO sidecars, JP2/JP2 ZIP, TIFF, JPEG, PNG, GIF, BMP, and WebP. Private and unsupported files are skipped. The default is bounded (25 items, 50 files per item, 1 GB per file); increase limits deliberately for larger batches.
+
+`texts` includes books and periodicals indexed by the provider; `image` covers image collection records. Query terms and source collections should be chosen to target the desired historical material. This is not a claim that every digitized item on the Internet Archive, or every institution worldwide, has been retrieved.
+
+## OCR integration
+
+The OCR project is a separate checkout: [ljrseals-dev/OCR](https://github.com/ljrseals-dev/OCR). Point the corpus CLI at that checkout:
+
+```sh
+five-senses-corpus ocr --root corpus/downloads --ocr-repo ../OCR --output corpus/ocr --archive-export
+```
+
+The handoff invokes the OCR repository's `ocr_pipeline.py` on downloaded PDFs and common page-image formats. With `--archive-export`, it invokes `archive_cli.py export` for ALTO 4.2 and hOCR. With `--archive-index PATH`, it invokes the OCR repository's line-level search index. OCR outputs and command results are recorded in `ocr_handoff_manifest.json`. The OCR checkout and its engine dependencies must be installed separately; no OCR code is copied or merged into this project.
+
+Plain-text sidecars and EPUBs are retained as original downloads. They can be ingested with `five-senses ingest` after extraction/selection; OCR is intended for scans and image-only PDFs. Original files are never overwritten by OCR derivatives.
+
 ## Current repository baseline
 
-The initial tracked repository contains transformer/data utilities and bibliographic metadata tooling, not an identifiable set of book-text files. No books are claimed as ingested by this implementation. The new package provides infrastructure for future, explicitly sourced text records.
+The initial tracked repository contained transformer/data utilities and bibliographic metadata tooling, not an identifiable set of historical book-text files. No books are claimed as processed by the initial implementation. The acquisition layer adds repeatable discovery and download support; actual collection processing occurs only when the user runs it against selected source records.
 
-## Data flow
+## Processing and indexing
 
-1. Supply a UTF-8 transcription as an input file; the tool does not acquire books or assert rights.
+1. Supply a UTF-8 transcription as an input file; ingestion preserves historical spelling and computes a SHA-256 digest.
 2. Supply bibliographic metadata and a stable book identifier.
-3. Ingestion preserves the original text bytes as decoded UTF-8 content, computes a SHA-256 digest, records page markers, splits only on explicit chapter-like headings, and reports heuristic OCR indicators.
-4. The lexical classifier emits multi-label evidence records with a confidence score. Every automated label remains `REVIEW_REQUIRED`; the score is a deterministic heuristic, not a probability.
-5. Store book, passage, and classification records in SQLite/FTS5 using the library API.
-6. Export only records with `PUBLIC_DOMAIN_VERIFIED` or `LICENSED_FOR_EXPORT` rights status. Unknown and unverified rights are excluded.
-7. Educational lesson assembly requires book and passage identifiers for every source passage. It does not invent summaries or quotations.
-
-## Five domains
-
-The canonical taxonomy is `classical_senses/taxonomy.json`. A book or passage can carry labels in any combination of the five domains. The taxonomy is descriptive metadata, not a claim that a historical author used modern terminology.
-
-## OCR limits
-
-The OCR report detects obvious replacement characters, unexpected controls, and suspicious tokens. It cannot establish transcription accuracy. Compare the transcription against the scan or an authoritative edition before approving text.
+3. Chapter segmentation recognizes explicit heading patterns only; it does not invent boundaries.
+4. OCR diagnostics are heuristic and require comparison against scans or authoritative transcriptions.
+5. The lexical classifier emits multi-label evidence. Every automated label remains `REVIEW_REQUIRED`; its score is not a probability.
+6. Store book, passage, and classification records in SQLite/FTS5.
+7. Educational lesson assembly requires book and passage identifiers for every source passage.
 
 ## Rights model
 
-Keep underlying-work status separate from edition, translation, scan, OCR transcription, hosting terms, and redistribution permission in project records and review notes. This first implementation uses a conservative book-level gate and does not infer public-domain status from publication year. A future rights review should add jurisdiction, authorship/death dates, edition and translation notices, source institution terms, and evidence URLs before changing a record to an approved export status.
+Local acquisition and OCR processing are distinct from redistribution approval. Each downloaded item remains `rights_status=UNVERIFIED` and `redistribution_eligible=false` by default. The existing fail-closed rights gate separately considers underlying work, modern edition, translation, digitized scan, OCR output, hosting terms, redistribution permission, and evidence. Unknown rights remain excluded from approved redistribution exports. A provider's public download endpoint, license URL, or historical publication date alone is not treated as sufficient proof of all rights layers.
 
-## Commands
+## Five domains
 
-```sh
-pip install -e '.[test]'
-five-senses ingest path/to/transcription.txt --book-id example-001 --title 'Example title' --output build/example.json
-five-senses search corpus.sqlite 'aromatic herbs' --sense smell
-pytest
-```
+The canonical taxonomy is `classical_senses/taxonomy.json`. A book or passage can carry labels in any combination of sight, hearing, smell, taste, and touch. These are educational metadata categories, not software subsystems.
 
-The ingest command emits a JSON package. Database construction can use `classical_senses.index` from Python; no book corpus is bundled or downloaded automatically.
+## Limits
+
+- The initial source adapter is Internet Archive; other libraries require separate provider adapters and source-specific terms review.
+- Search results are bounded by query, media type, page, and row limits.
+- Downloaded JP2 ZIP/DjVu and other archival formats are preserved, but the current OCR handoff directly processes PDF and common raster formats only.
+- OCR confidence and corruption scores are screening signals, not correctness certification.
+- No book is automatically rights-cleared.

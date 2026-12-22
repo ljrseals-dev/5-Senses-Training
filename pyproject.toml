@@ -16,6 +16,7 @@ test = ["pytest"]
 [project.scripts]
 mte = "mte.cli:main"
 five-senses = "classical_senses.cli:main"
+five-senses-corpus = "classical_senses.corpus_cli:main"
 
 [tool.setuptools]
 packages = ["mte", "mte_fetch", "mte_combos", "training_transformers", "classical_senses"]
