@@ -1,0 +1,20 @@
+{
+  "project": "FIVE-SENSES-TRAINING-01",
+  "repository": "ljrseals-dev/5-Senses-Training",
+  "branch": "apple-cider/five-senses-training-01",
+  "conductor": "Apple Cider",
+  "executor_available": false,
+  "agents": [
+    {"role":"Repository Architect","status":"NOT_DISPATCHED"},
+    {"role":"Historical Book Research Specialist","status":"NOT_DISPATCHED"},
+    {"role":"Classical Five-Senses Subject Specialist","status":"NOT_DISPATCHED"},
+    {"role":"OCR and Text Processing Engineer","status":"NOT_DISPATCHED"},
+    {"role":"Knowledge Indexing Engineer","status":"NOT_DISPATCHED"},
+    {"role":"Educational Content Engineer","status":"NOT_DISPATCHED"},
+    {"role":"Rights and Provenance Specialist","status":"NOT_DISPATCHED"},
+    {"role":"Security Engineer","status":"NOT_DISPATCHED"},
+    {"role":"Test Engineer","status":"NOT_DISPATCHED"},
+    {"role":"Independent Reviewer","status":"NOT_DISPATCHED"}
+  ],
+  "note": "Work-order definitions are recorded, but no specialist execution or independent sign-off is claimed."
+}

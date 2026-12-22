@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Classical Senses Book Record",
+  "type": "object",
+  "required": ["book_id", "title", "rights_status"],
+  "properties": {
+    "book_id": {"type":"string","minLength":1},
+    "title": {"type":"string","minLength":1},
+    "author": {"type":["string","null"]},
+    "publication_year": {"type":["integer","null"]},
+    "edition": {"type":["string","null"]},
+    "language": {"type":["string","null"]},
+    "source_institution": {"type":["string","null"]},
+    "source_uri": {"type":["string","null"],"format":"uri"},
+    "rights_status": {"type":"string","enum":["UNVERIFIED","PUBLIC_DOMAIN_VERIFIED","LICENSED_FOR_EXPORT","RESTRICTED","UNKNOWN"]},
+    "text_path": {"type":["string","null"]},
+    "checksum_sha256": {"type":["string","null"],"pattern":"^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

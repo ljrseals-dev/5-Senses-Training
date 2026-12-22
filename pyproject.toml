@@ -15,12 +15,15 @@ test = ["pytest"]
 
 [project.scripts]
 mte = "mte.cli:main"
+five-senses = "classical_senses.cli:main"
+five-senses-corpus = "classical_senses.corpus_cli:main"
 
 [tool.setuptools]
-packages = ["mte", "mte_fetch", "mte_combos", "training_transformers"]
+packages = ["mte", "mte_fetch", "mte_combos", "training_transformers", "classical_senses"]
 
 [tool.setuptools.package-dir]
 mte = "mte"
 mte_fetch = "modules/hf-fetch"
 mte_combos = "modules/combos"
 training_transformers = "modules/training-transformers/training_transformers"
+classical_senses = "classical_senses"

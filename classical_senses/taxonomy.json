@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "domains": {
+    "sight": ["vision", "light_and_optics", "colour_and_observation", "reading_and_visual_literacy", "art_and_drawing", "natural_history", "astronomy_and_geography", "optical_instruments"],
+    "hearing": ["sound_and_acoustics", "music_and_instruments", "speech_and_language", "listening_and_auditory_perception", "communication_systems", "bells_clocks_and_signaling", "natural_sounds", "musical_education"],
+    "smell": ["olfactory_perception", "flowers_and_botany", "perfumes_and_fragrances", "apothecaries", "aromatic_materials", "household_odors", "food_aromas", "historical_descriptions_of_scent"],
+    "taste": ["taste_perception", "cookbooks", "culinary_traditions", "food_preservation", "agriculture_and_food_production", "dining_customs", "ingredients_and_recipes", "dietary_education"],
+    "touch": ["tactile_perception", "temperature_and_texture", "materials_and_craftsmanship", "clothing_and_textiles", "tools_and_manufacturing", "physical_sensation", "historical_medical_descriptions", "household_and_industrial_materials"]
+  },
+  "classification_states": ["APPROVED", "REVIEW_REQUIRED", "REJECTED", "INSUFFICIENT_EVIDENCE"],
+  "default_review_status": "REVIEW_REQUIRED",
+  "classification_policy": "Multi-label; lexical evidence is a discovery aid and never constitutes historical or rights verification."
+}
