@@ -6,7 +6,7 @@
 - Base branch: `main`
 - Base commit: `49920d6478cb444e85d371216e8e3e3f0d2fde2b`
 - Work branch: `apple-cider/five-senses-training-01`
-- Latest recorded implementation commit before this evidence update: `c17b986d803822ee05bcca3abd14d754b6a87941`
+- Implementation commit before this test-fixture correction: `b81ea88fc42dc82b3ebee881f59e80ba722f71c0`
 - Branch updates were fast-forward only; no force-push or direct main commit.
 
 ## Discovery
@@ -20,11 +20,16 @@
 
 A new standard-library-only `classical_senses` package provides five-domain taxonomy, metadata records, deterministic lexical multi-label discovery, explicit chapter splitting, OCR heuristic reporting, SQLite/FTS5 index helpers, detailed rights provenance gates, duplicate discovery, and citation-required lesson assembly.
 
+## Test evidence
+
+- GitHub Actions run `51019095516` on commit `c17b986d803822ee05bcca3abd14d754b6a87941`: **FAILURE** — 15 passed, 1 failed. The failing OCR fixture contained one replacement character but asserted two; the fixture was corrected in the next commit. Exact pytest summary: `1 failed, 15 passed in 0.68s`.
+- GitHub Actions run `51019348560` on commit `b81ea88fc42dc82b3ebee881f59e80ba722f71c0`: **IN_PROGRESS** when last inspected; pip installation passed, pytest step pending.
+- Pull-request run `51019405905` for PR #1: **QUEUED** when last inspected.
+- Local clone/test execution: NOT RUN; the container could not resolve github.com.
+
 ## Execution limitations
 
 - Apple Cider specialist executor was not available in this session; specialist work orders were recorded but not dispatched. The implementation was authored through repository Git operations, not represented as an Apple Cider multi-agent run.
-- Local clone/test execution was attempted but failed because the execution environment could not resolve github.com. Local tests: NOT RUN.
-- GitHub Actions run ID `51019095516` was observed as `queued` at the time of this report; final conclusion: NOT RUN / pending.
 - Independent reviewer: NOT RUN.
 - OCR comparison against scans: NOT RUN; no scans or book texts were present.
 - Rights verification for actual books: NOT RUN; no book editions or source records were present.

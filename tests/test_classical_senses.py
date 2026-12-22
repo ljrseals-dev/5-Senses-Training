@@ -43,7 +43,7 @@ def test_historical_spelling_is_preserved_and_chapters_are_explicit(tmp_path):
 
 def test_ocr_corruption_signals():
     clean = assess_ocr("The quick brown fox reads an old book.")
-    damaged = assess_ocr("Th\ufffere\x01 is a br0k\ufffdn transcription.")
+    damaged = assess_ocr("Th\ufffdere\x01 is a br0k\ufffdn transcription.")
     assert clean["replacement_character_count"] == 0
     assert damaged["replacement_character_count"] == 2
     assert damaged["unexpected_control_character_count"] == 1
