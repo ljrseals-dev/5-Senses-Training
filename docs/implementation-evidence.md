@@ -1,37 +1,41 @@
 # FIVE-SENSES-TRAINING-01 Implementation Evidence
 
-## Baseline
+## Baseline and branch
 
 - Repository: `ljrseals-dev/5-Senses-Training`
 - Base branch: `main`
 - Base commit: `49920d6478cb444e85d371216e8e3e3f0d2fde2b`
 - Work branch: `apple-cider/five-senses-training-01`
-- Branch created from the recorded base commit; no merge or force-push performed.
+- Latest recorded implementation commit before this evidence update: `c17b986d803822ee05bcca3abd14d754b6a87941`
+- Branch updates were fast-forward only; no force-push or direct main commit.
 
 ## Discovery
 
-- Initial tracked tree has 22 entries including directories and existing source/tests; no historical book text collection was found.
+- Initial tracked tree contains existing source, tests, metadata tools and training utilities; no historical book text collection was found.
 - Existing `mte fetch`, `mte index`, and `mte combos` utilities were preserved.
 - Existing metadata downloader is explicitly metadata-only; it is not treated as a book ingestion engine.
 - No source books were processed by this change.
 
 ## Implementation
 
-A new standard-library-only `classical_senses` package provides five-domain taxonomy, metadata records, deterministic lexical multi-label discovery, explicit chapter splitting, OCR heuristic reporting, SQLite/FTS5 index helpers, rights-aware export filtering, and citation-required lesson assembly.
+A new standard-library-only `classical_senses` package provides five-domain taxonomy, metadata records, deterministic lexical multi-label discovery, explicit chapter splitting, OCR heuristic reporting, SQLite/FTS5 index helpers, detailed rights provenance gates, duplicate discovery, and citation-required lesson assembly.
 
 ## Execution limitations
 
-- Apple Cider specialist executor was not available in this session; specialist work orders were not dispatched. The implementation was authored through repository Git operations, not represented as an Apple Cider multi-agent run.
-- Local clone/test execution was attempted but failed because the execution environment could not resolve github.com. All tests remain NOT RUN locally pending a network-enabled runner/CI.
-- CI run IDs and statuses: NOT RUN / unavailable at commit time.
+- Apple Cider specialist executor was not available in this session; specialist work orders were recorded but not dispatched. The implementation was authored through repository Git operations, not represented as an Apple Cider multi-agent run.
+- Local clone/test execution was attempted but failed because the execution environment could not resolve github.com. Local tests: NOT RUN.
+- GitHub Actions run ID `51019095516` was observed as `queued` at the time of this report; final conclusion: NOT RUN / pending.
 - Independent reviewer: NOT RUN.
 - OCR comparison against scans: NOT RUN; no scans or book texts were present.
-- Rights verification: NOT RUN; no book editions or source records were present.
+- Rights verification for actual books: NOT RUN; no book editions or source records were present.
 
 ## Known limitations
 
 - Classification vocabulary is a small, explainable seed lexicon; review is mandatory.
+- Confidence is a deterministic lexical score, not a probability.
 - OCR score is a heuristic and cannot certify correctness.
 - Chapter splitting recognizes explicit heading patterns only.
-- Rights gate is conservative but currently book-level; work, edition, translation, scan, OCR, host terms, and redistribution evidence still require human review.
+- Page markers are retained, but complex page-to-paragraph layout reconstruction is not implemented.
+- Duplicate discovery reports candidates only; it never merges records.
+- Rights approval requires evidence for the underlying work, modern edition, translation, scan, OCR output, hosting terms, and redistribution permission. No material is approved by this implementation alone.
 - SQLite FTS5 availability depends on the Python SQLite build.
