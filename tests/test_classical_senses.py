@@ -14,10 +14,10 @@ from classical_senses.dedup import identify_duplicates
 
 def test_five_domains_and_multilabel_classification():
     assert SENSES == ("sight", "hearing", "smell", "taste", "touch")
-    text = "The cook observed the colour of herbs, smelled their aroma, tasted the broth, and touched its rough texture."
+    text = "The cook observed the colour of herbs, listened to music, smelled their aroma, tasted the broth, and touched its rough texture."
     found = classify_text(text, "b1", "p1")
     senses = {item.sense for item in found}
-    assert {"sight", "smell", "taste", "touch"} <= senses
+    assert senses == set(SENSES)
     assert all(item.review_status == ReviewStatus.REVIEW_REQUIRED.value for item in found)
     assert all(0.0 <= item.confidence <= 0.95 for item in found)
     assert all(item.supporting_evidence for item in found)
